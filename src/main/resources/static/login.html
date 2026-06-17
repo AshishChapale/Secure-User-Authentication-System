@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Secure Auth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+    <p class="subtitle">Access your secure dashboard</p>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="loginUser()">Login</button>
+
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+
+    <p id="message"></p>
+</div>
+
+<script>
+function loginUser() {
+    const loginData = {
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+    };
+
+    if (!loginData.email || !loginData.password) {
+        document.getElementById("message").innerText = "Please enter email and password";
+        return;
+    }
+
+    fetch("http://localhost:8080/api/auth/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(loginData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.message === "Login successful") {
+            localStorage.setItem("name", data.name);
+            localStorage.setItem("email", data.email);
+            localStorage.setItem("role", data.role);
+
+            if (data.role === "ADMIN") {
+                window.location.href = "admin.html";
+            } else {
+                window.location.href = "dashboard.html";
+            }
+        } else {
+            document.getElementById("message").innerText = data.message;
+        }
+    })
+    .catch(error => {
+        document.getElementById("message").innerText = "Login failed";
+    });
+}
+</script>
+
+</body>
+</html>

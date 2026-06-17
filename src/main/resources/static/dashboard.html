@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>User Dashboard</h2>
+    <p class="subtitle">Protected User Page</p>
+
+    <div class="card">
+        <h3 id="welcome"></h3>
+        <p id="email"></p>
+        <p id="role"></p>
+    </div>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+const name = localStorage.getItem("name");
+const email = localStorage.getItem("email");
+const role = localStorage.getItem("role");
+
+if (!name || role !== "USER") {
+    window.location.href = "login.html";
+}
+
+document.getElementById("welcome").innerText = "Welcome, " + name;
+document.getElementById("email").innerText = "Email: " + email;
+document.getElementById("role").innerText = "Role: " + role;
+
+function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+@charset "UTF-8";
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2b1055, #1f5dbb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 390px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.large {
+    width: 780px;
+}
+
+h2 {
+    color: #2b1055;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #aaa;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    border-color: #2b1055;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #2b1055;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3f1d78;
+}
+
+a {
+    color: #2b1055;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#message {
+    margin-top: 15px;
+    color: red;
+    font-weight: bold;
+}
+
+.card {
+    background: #f3f0ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    color: #2b1055;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+th {
+    background: #2b1055;
+    color: white;
+}
+
+td {
+    color: #333;
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadUsers()">
+
+<div class="container large">
+    <h2>Admin Dashboard</h2>
+    <p class="subtitle">Protected Admin Page</p>
+
+    <h3 id="welcome"></h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody id="userTable"></tbody>
+    </table>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+const name = localStorage.getItem("name");
+const role = localStorage.getItem("role");
+
+if (!name || role !== "ADMIN") {
+    window.location.href = "login.html";
+}
+
+document.getElementById("welcome").innerText = "Welcome Admin, " + name;
+
+function loadUsers() {
+    fetch("http://localhost:8080/api/auth/users")
+    .then(response => response.json())
+    .then(users => {
+        let rows = "";
+
+        users.forEach(user => {
+            rows += `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("userTable").innerHTML = rows;
+    })
+    .catch(error => {
+        document.getElementById("userTable").innerHTML = `
+            <tr>
+                <td colspan="4">Unable to load users</td>
+            </tr>
+        `;
+    });
+}
+
+function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
